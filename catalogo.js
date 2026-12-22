@@ -7,11 +7,7 @@ const crear = (tag, props = {}, ...hijos) => {
     return el;
 };
 
-function tarjeta(pieza, i) {
-    const opciones = Object.entries(pieza.precios).map(([nombre, precio], j) => crear('label', {},
-        crear('input', { type: 'radio', name: 'pieza-' + i, value: nombre, checked: j === 0 }),
-        crear('span', { textContent: nombre }),
-        crear('strong', { textContent: pesos(precio) })));
+function tarjeta(pieza) {
     const cantidad = crear('input', { type: 'number', min: 0, max: 9999, value: 0, inputMode: 'numeric' });
     cantidad.setAttribute('aria-label', 'Cantidad de ' + pieza.nombre);
     const paso = (texto, n, ayuda) => {
@@ -21,16 +17,17 @@ function tarjeta(pieza, i) {
         return b;
     };
     const foto = crear('span', { className: 'marco' }, crear('img', { src: 'img/' + pieza.foto, width: 960, height: 1200, alt: '', loading: 'lazy' }));
-    const grupo = crear('fieldset', {}, crear('legend', { textContent: pieza.nombre }), ...opciones);
-    return crear('li', {}, foto, crear('div', {}, grupo,
+    const detalle = (pieza.grabado ? `Grabado ${pieza.grabado}, por unidad` : 'Por unidad');
+    return crear('li', {}, foto, crear('div', {},
+        crear('h2', { textContent: pieza.nombre }),
+        crear('p', { className: 'precio' }, crear('strong', { textContent: pesos(pieza.precio) }), crear('span', { textContent: detalle })),
         crear('div', { className: 'cantidad' }, paso('−', -1, 'Quitar'), cantidad, paso('+', 1, 'Agregar'))));
 }
 
 function sumar() {
     const pedido = [...lista.children].map((li, i) => {
-        const opcion = li.querySelector('input[type=radio]:checked').value;
         const cantidad = Math.min(9999, Math.max(0, parseInt(li.querySelector('input[type=number]').value) || 0));
-        return { nombre: datos.piezas[i].nombre, opcion, cantidad, precio: datos.piezas[i].precios[opcion] };
+        return { ...datos.piezas[i], cantidad };
     }).filter(p => p.cantidad);
     const unidades = pedido.reduce((t, p) => t + p.cantidad, 0);
     const total = pedido.reduce((t, p) => t + p.cantidad * p.precio, 0);
@@ -40,7 +37,7 @@ function sumar() {
     document.getElementById('total').textContent = `${pesos(total)} estimado`;
     document.getElementById('detalle').textContent = `${unidades} ${unidades === 1 ? 'pieza' : 'piezas'}, sin envío.` + (empresarial ? ' Más de 10: consultá el precio empresarial.' : '');
     const texto = ['Hola Ignacio, vengo de la web y quería pedir estos grabados:',
-        ...pedido.map(p => `- ${p.cantidad} x ${p.nombre} (${p.opcion})`),
+        ...pedido.map(p => `- ${p.cantidad} x ${p.nombre}${p.grabado ? ` (${p.grabado})` : ''}`),
         `Total estimado de lista: ${pesos(total)}`].join('\n');
     document.getElementById('enviar').href = 'https://wa.me/5493492302853?text=' + encodeURIComponent(texto);
 }
@@ -50,7 +47,7 @@ fetch('precios.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.stat
     datos = d;
     document.getElementById('actualizado').textContent = 'Última actualización: ' + d.actualizado + '.';
     document.getElementById('envio').textContent = `A sucursal o a domicilio: ${pesos(d.envio)}.`;
-    lista.replaceChildren(...d.piezas.map(tarjeta));
+    lista.replaceChildren(...d.piezas.map(p => tarjeta(p)));
     lista.addEventListener('input', sumar);
     dispatchEvent(new Event('contenido-listo'));
 }).catch(() => {

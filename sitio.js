@@ -59,7 +59,7 @@ addEventListener('contenido-listo', esperarImagenes);
 // Aparición al bajar. Solo se ocultan los elementos que todavía no se vieron.
 function animar() {
     if (quieto) return;
-    const partes = 'main h2, .productos li, .tira figure, .empresas > *, .empresas li, dl > div, .contacto > *, #trabajos li, #piezas li, .cierre';
+    const partes = 'section h2, .productos li, .tira figure, .empresas > *, .empresas li, dl > div, .contacto > *, #trabajos li, #piezas li, .cierre';
     const aparicion = new IntersectionObserver(items => {
         items.filter(i => i.isIntersecting).forEach(({ target }, n) => {
             target.style.setProperty('--espera', Math.min(n, 5) * 90 + 'ms');
