@@ -50,12 +50,11 @@ h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 @keyframes titilar { to { background-color: #b5dcfa; box-shadow: inset 0 0 0 5px #a3d3f9; } }
 
 /* Portada */
-.portada { display: grid; background: var(--bruma); grid-template-columns: 1fr 1fr; min-height: min(780px, calc(100svh - 72px)); }
-.portada > div { align-self: center; padding: 48px clamp(28px, 5vw, 90px) 48px var(--margen); }
-.portada p { max-width: 34em; margin-top: 24px; color: var(--gris); font-size: 19px; }
+.portada { display: grid; background: var(--bruma); min-height: min(600px, calc(78svh - 72px)); }
+.portada > div { align-self: center; padding: clamp(64px, 8vw, 110px) var(--margen); }
+.portada h1 { max-width: 11em; font-size: clamp(42px, 7vw, 100px); }
+.portada p { max-width: 34em; margin-top: 28px; color: var(--gris); font-size: 21px; }
 .portada .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 34px; color: var(--tinta); font-size: 17px; }
-.portada .marco { margin: 20px 20px 20px 0; }
-.portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
 
 .seccion { padding: clamp(64px, 9vw, 130px) var(--margen); }
 
@@ -164,9 +163,6 @@ dl > .aparece.visto::before { transform: none; }
     .nav nav .boton, .nav nav a[href$="#productos"] { display: none; }
     .nav nav { gap: 18px; }
     :root { --radio: 18px; }
-    .portada { grid-template-columns: 1fr; min-height: 0; }
-    .portada .marco { grid-row: 1; height: 46svh; margin: 12px 12px 0; }
-    .portada > div { padding: 32px var(--margen) 16px; }
     .portada p { margin-top: 16px; font-size: 18px; }
     .portada .acciones { margin-top: 24px; }
     .productos { grid-template-columns: 1fr 1fr; gap: 32px 14px; }
