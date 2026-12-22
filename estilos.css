@@ -100,7 +100,7 @@ form .boton { justify-self: start; }
 
 /* Galería */
 .galeria { padding-top: clamp(36px, 5vw, 72px); }
-.galeria > p { margin-top: 14px; color: var(--gris); font-size: 19px; }
+.galeria > p:not(.cierre) { margin-top: 14px; color: var(--gris); font-size: 19px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 34px 0 26px; }
 .filtros button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--gris); font: 500 17px var(--letra); cursor: pointer; }
 .filtros button:hover { color: var(--tinta); }
@@ -109,38 +109,16 @@ form .boton { justify-self: start; }
 #trabajos li[hidden] { display: none; }
 #trabajos img, #trabajos video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 #trabajos figcaption { margin-top: 10px; font-size: 16px; }
-.galeria .cierre { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 72px; color: var(--tinta); font-size: 24px; font-weight: 600; }
+.cierre { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 72px; color: var(--tinta); font-size: 24px; font-weight: 600; }
 
-/* Catálogo */
-.catalogo { padding-top: clamp(36px, 5vw, 72px); }
-.catalogo h1 { max-width: 14em; }
-.catalogo > p { max-width: 36em; margin-top: 16px; color: var(--gris); font-size: 19px; }
-#piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; margin-top: 44px; }
-#piezas > li { display: flex; flex-direction: column; }
-#piezas > li > div:last-child { display: flex; flex: 1; flex-direction: column; }
-#piezas img, .hueco .marco { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.hueco > div { min-height: 118px; background: linear-gradient(var(--bruma) 0 0) 0 20px / 55% 18px no-repeat, linear-gradient(var(--bruma) 0 0) 0 62px / 168px 48px no-repeat; }
-#piezas h2 { padding-top: 16px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
-.cantidad { display: grid; grid-template-columns: 48px 72px 48px; margin-top: auto; padding-top: 14px; }
-.cantidad button { min-height: 48px; border: 1px solid var(--tinta); background: none; color: inherit; font: 500 22px/1 var(--letra); cursor: pointer; }
-.cantidad button:first-child { border-radius: 999px 0 0 999px; }
-.cantidad button:last-child { border-radius: 0 999px 999px 0; }
-.cantidad button:hover { background: var(--bruma); }
-.cantidad input { min-height: 48px; margin: 0; padding: 0; border: solid var(--tinta); border-width: 1px 0; border-radius: 0; text-align: center; font-weight: 600; appearance: textfield; -moz-appearance: textfield; }
-.cantidad input::-webkit-inner-spin-button { display: none; }
-.condiciones { margin-top: clamp(64px, 8vw, 110px); }
-.condiciones dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; margin-top: 32px; }
-.condiciones dt { padding-top: 16px; border-top: 2px solid var(--tinta); font-weight: 600; font-size: 19px; }
-.condiciones dd { margin-top: 4px; color: var(--gris); }
-.pedido { position: fixed; inset: auto 0 0; z-index: 11; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--margen); background: var(--oscuro); color: #fff; }
-.pedido[hidden] { display: none; }
-.pedido strong { display: block; font-size: 20px; }
-.pedido span { font-size: 15px; color: #dce7f0; }
-.pedido .boton { flex: none; background: #fff; color: var(--tinta); }
-.pedido .boton:hover { background: #6db8f5; }
-.con-pedido .wa { display: none; }
-.con-pedido { padding-bottom: 110px; background: var(--oscuro); }
-.con-pedido main { background: var(--fondo); }
+/* Nosotros */
+.nosotros { padding-top: clamp(36px, 5vw, 72px); }
+.nosotros > p:not(.cierre) { max-width: 36em; margin-top: 16px; color: var(--gris); font-size: 19px; }
+.razones { display: grid; gap: clamp(48px, 7vw, 100px); margin-top: clamp(36px, 5vw, 64px); }
+.razones li { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 7vw, 110px); align-items: center; }
+.razones li:nth-child(even) .marco { order: 1; }
+.razones :is(img, video) { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.razones p { max-width: 28em; margin-top: 16px; color: var(--gris); font-size: 19px; }
 
 /* Aparición al bajar (sitio.js). Las fotos se descubren de arriba hacia abajo y las líneas se trazan. */
 .aparece { opacity: 0; transform: translateY(32px); transition: opacity .7s ease var(--espera, 0ms), transform .7s cubic-bezier(.2, .7, .2, 1) var(--espera, 0ms); }
@@ -178,8 +156,6 @@ dl > .aparece.visto::before { transform: none; }
     .empresas > div { grid-column: 1 / -1; padding: 24px 0 0; }
     .materiales dl { grid-template-columns: 1fr 1fr; }
     #trabajos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    #piezas { grid-template-columns: 1fr 1fr; }
-    .condiciones dl { grid-template-columns: 1fr; }
     .pie { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 
@@ -187,18 +163,7 @@ dl > .aparece.visto::before { transform: none; }
     .nav-logo img { height: 40px; }
     .nav nav .boton, .nav nav a[href$="#productos"] { display: none; }
     .nav nav { gap: 18px; }
-    #piezas { grid-template-columns: 1fr; gap: 0; }
-    #piezas > li { flex-direction: row; gap: 16px; padding: 20px 0; border-top: 1px solid var(--linea); }
     :root { --radio: 18px; }
-    #piezas .marco { flex: none; border-radius: 14px; width: 104px; align-self: flex-start; }
-    #piezas img, .hueco .marco { aspect-ratio: 4 / 5; }
-    .hueco > div { min-height: 118px; }
-    #piezas h2 { padding-top: 0; }
-    .pedido { padding: 12px 20px; }
-    .pedido strong { font-size: 18px; }
-    .pedido p, .pedido span { line-height: 1.3; }
-    .pedido span { font-size: 14px; }
-    .pedido .boton { padding: 0 20px; font-size: 16px; }
     .portada { grid-template-columns: 1fr; min-height: 0; }
     .portada .marco { grid-row: 1; height: 46svh; margin: 12px 12px 0; }
     .portada > div { padding: 32px var(--margen) 16px; }
@@ -210,7 +175,8 @@ dl > .aparece.visto::before { transform: none; }
     .productos li:nth-child(n+4) img { aspect-ratio: 4 / 5; }
     .productos li:first-child img { aspect-ratio: 1; }
     .tira { grid-template-columns: repeat(4, 66vw); }
-    .contacto { grid-template-columns: 1fr; }
+    .contacto, .razones li { grid-template-columns: 1fr; }
+    .razones li:nth-child(even) .marco { order: 0; }
     #trabajos { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
     .wa { display: flex; }
     .pie { padding-bottom: 96px; }
