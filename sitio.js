@@ -15,7 +15,7 @@ if (quieto) {
 const botones = [...document.querySelectorAll('[data-filtro]')];
 function filtrar(cat) {
     botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.filtro === cat));
-    document.querySelectorAll('[data-cat]').forEach(li => { li.hidden = cat !== 'todos' && li.dataset.cat !== cat; });
+    document.querySelectorAll('[data-cat]').forEach(li => { li.hidden = cat !== 'todos' && !li.dataset.cat.split(' ').includes(cat); });
 }
 function desdeEnlace() {
     const cat = location.hash.slice(1);
