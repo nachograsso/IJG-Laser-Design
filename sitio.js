@@ -36,3 +36,23 @@ const principal = document.querySelector('.portada .boton');
 if (flotante && principal) {
     new IntersectionObserver(([e]) => { flotante.hidden = e.isIntersecting; }).observe(principal);
 }
+
+// Aparición al bajar. Solo se ocultan los elementos que todavía no se vieron.
+function animar() {
+    if (quieto) return;
+    const partes = 'main h2, .productos li, .tira figure, .empresas > *, .empresas li, dl > div, .contacto > *, #trabajos li, #piezas li, .cierre';
+    const aparicion = new IntersectionObserver(items => {
+        items.filter(i => i.isIntersecting).forEach(({ target }, n) => {
+            target.style.setProperty('--espera', Math.min(n, 5) * 90 + 'ms');
+            target.classList.add('visto');
+            aparicion.unobserve(target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll(partes).forEach(el => {
+        if (el.classList.contains('aparece') || el.getBoundingClientRect().top < innerHeight) return;
+        el.classList.add('aparece');
+        aparicion.observe(el);
+    });
+}
+animar();
+addEventListener('contenido-listo', animar);

@@ -1,0 +1,15 @@
+{
+    "actualizado": "octubre de 2026",
+    "envio": 2400,
+    "piezas": [
+        { "nombre": "Virola", "foto": "mate-virola-laureles.webp", "precios": { "Básico": 4100, "Premium": 5300, "Full": 6600, "Sin diseño": 3500 } },
+        { "nombre": "Mate de cuero", "foto": "mate-cuero-logo.webp", "precios": { "Básico": 3600, "Sin diseño": 3000 } },
+        { "nombre": "Mate de acero, por cara", "foto": "mate-acero-blanco.webp", "precios": { "Básico": 4100, "Sin diseño": 3500 } },
+        { "nombre": "Termo de acero inoxidable", "foto": "termo-acero-dedicatoria.webp", "precios": { "Básico": 7100, "Full": 8400, "Sin diseño": 5200 } },
+        { "nombre": "Vaso térmico", "foto": "vaso-termico-club.webp", "precios": { "Básico": 4100, "Sin diseño": 3600 } },
+        { "nombre": "Cuchillo", "foto": "cuchillo-iniciales.webp", "precios": { "Básico": 3600, "Sin diseño": 2500 } },
+        { "nombre": "Tabla de madera", "foto": "tabla-madera-grabada.webp", "precios": { "Básico": 4500, "Sin diseño": 4000 } },
+        { "nombre": "Bombilla", "foto": "pieza-bombilla.svg", "precios": { "Básico": 2500, "Sin diseño": 2000 } },
+        { "nombre": "Canasta de cuero", "foto": "pieza-canasta.svg", "precios": { "Básico": 5000, "Sin diseño": 4200 } }
+    ]
+}
