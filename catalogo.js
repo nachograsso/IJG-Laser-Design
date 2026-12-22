@@ -20,7 +20,7 @@ function tarjeta(pieza, i) {
         b.addEventListener('click', () => { cantidad.value = Math.max(0, (parseInt(cantidad.value) || 0) + n); sumar(); });
         return b;
     };
-    const foto = crear('img', { src: 'img/' + pieza.foto, width: 960, height: 1200, alt: '', loading: 'lazy' });
+    const foto = crear('span', { className: 'marco' }, crear('img', { src: 'img/' + pieza.foto, width: 960, height: 1200, alt: '', loading: 'lazy' }));
     const grupo = crear('fieldset', {}, crear('legend', { textContent: pieza.nombre }), ...opciones);
     return crear('li', {}, foto, crear('div', {}, grupo,
         crear('div', { className: 'cantidad' }, paso('−', -1, 'Quitar'), cantidad, paso('+', 1, 'Agregar'))));
@@ -50,9 +50,10 @@ fetch('precios.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.stat
     datos = d;
     document.getElementById('actualizado').textContent = 'Última actualización: ' + d.actualizado + '.';
     document.getElementById('envio').textContent = `A sucursal o a domicilio: ${pesos(d.envio)}.`;
-    lista.append(...d.piezas.map(tarjeta));
+    lista.replaceChildren(...d.piezas.map(tarjeta));
     lista.addEventListener('input', sumar);
     dispatchEvent(new Event('contenido-listo'));
 }).catch(() => {
+    lista.replaceChildren();
     document.getElementById('actualizado').textContent = 'No pudimos cargar los precios. Pedilos por WhatsApp y te los pasamos.';
 });

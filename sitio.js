@@ -37,6 +37,25 @@ if (flotante && principal) {
     new IntersectionObserver(([e]) => { flotante.hidden = e.isIntersecting; }).observe(principal);
 }
 
+// Recuadros de carga: titilan en el lugar de cada foto o video hasta que la imagen está lista.
+function esperarImagenes() {
+    document.querySelectorAll('.marco:not(.lista)').forEach(marco => {
+        const media = marco.querySelector('img, video');
+        if (!media) return;
+        const lista = () => marco.classList.add('lista');
+        let img = media;
+        if (media.tagName === 'VIDEO') {
+            img = new Image();
+            img.src = media.poster;
+        }
+        if (img.complete) return lista();
+        img.addEventListener('load', lista);
+        img.addEventListener('error', lista);
+    });
+}
+esperarImagenes();
+addEventListener('contenido-listo', esperarImagenes);
+
 // Aparición al bajar. Solo se ocultan los elementos que todavía no se vieron.
 function animar() {
     if (quieto) return;

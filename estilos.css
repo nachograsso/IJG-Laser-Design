@@ -41,12 +41,22 @@ h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 .nav nav a:not(.boton) { padding: 11px 0; text-decoration: none; }
 .nav nav a:not(.boton):hover, .nav [aria-current] { text-decoration: underline !important; text-underline-offset: 6px; }
 
+/* Recuadro de carga: ocupa el lugar exacto de la foto y titila hasta que llega */
+.marco { display: block; position: relative; overflow: hidden; background: var(--bruma); color: transparent; }
+.marco:not(.lista) { box-shadow: inset 0 0 0 1px #9db8cf; animation: titilar 1.2s ease-in-out infinite alternate; }
+.proceso .marco { background: #24476c; }
+.proceso .marco:not(.lista) { box-shadow: inset 0 0 0 1px #6db8f5; }
+@keyframes titilar { to { background-color: #b4cce0; } }
+.proceso .marco:not(.lista) { animation-name: titilar-oscuro; }
+@keyframes titilar-oscuro { to { background-color: #3a6796; } }
+
 /* Portada */
 .portada { display: grid; background: var(--bruma); grid-template-columns: 1fr 1fr; min-height: min(780px, calc(100svh - 72px)); }
 .portada > div { align-self: center; padding: 48px clamp(28px, 5vw, 90px) 48px var(--margen); }
 .portada p { max-width: 34em; margin-top: 24px; color: var(--gris); font-size: 19px; }
 .portada .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 34px; color: var(--tinta); font-size: 17px; }
-.portada video { background-color: var(--oscuro); width: 100%; height: 100%; max-height: 780px; object-fit: cover; object-position: 50% 38%; background: var(--oscuro); }
+.portada .marco { min-height: 100%; }
+.portada video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
 
 .seccion { padding: clamp(64px, 9vw, 130px) var(--margen); }
 
@@ -66,7 +76,7 @@ h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 
 /* Empresas */
 .empresas { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 20px; align-items: center; }
-.empresas > img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+.empresas > .marco img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
 .empresas > div { padding-left: clamp(8px, 4vw, 70px); }
 .empresas p { margin-top: 18px; color: var(--gris); }
 .empresas .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 0; color: var(--tinta); }
@@ -106,11 +116,12 @@ form .boton { justify-self: start; }
 .catalogo { padding-top: clamp(36px, 5vw, 72px); }
 .catalogo h1 { max-width: 14em; }
 .catalogo > p { max-width: 36em; margin-top: 16px; color: var(--gris); font-size: 19px; }
-.catalogo #actualizado { font-size: 16px; }
+.catalogo #actualizado { min-height: 1.55em; font-size: 16px; }
 #piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; margin-top: 44px; }
 #piezas > li { display: flex; flex-direction: column; }
 #piezas > li > div:last-child { display: flex; flex: 1; flex-direction: column; }
-#piezas img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bruma); }
+#piezas img, .hueco .marco { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hueco > div { min-height: 250px; background: linear-gradient(var(--bruma) 0 0) 0 20px / 55% 18px no-repeat, linear-gradient(var(--bruma) 0 0) 0 62px / 100% 12px no-repeat, linear-gradient(var(--bruma) 0 0) 0 106px / 100% 12px no-repeat; }
 fieldset { margin: 0; padding: 0; border: 0; }
 legend { padding: 16px 0 8px; font-weight: 600; font-size: 20px; }
 #piezas label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; border-top: 1px solid var(--linea); font-weight: 400; cursor: pointer; }
@@ -140,8 +151,10 @@ legend { padding: 16px 0 8px; font-weight: 600; font-size: 20px; }
 /* Aparición al bajar (sitio.js). Las fotos se descubren de arriba hacia abajo y las líneas se trazan. */
 .aparece { opacity: 0; transform: translateY(32px); transition: opacity .7s ease var(--espera, 0ms), transform .7s cubic-bezier(.2, .7, .2, 1) var(--espera, 0ms); }
 .aparece.visto { opacity: 1; transform: none; }
-.aparece :is(img, video) { clip-path: inset(0 0 100% 0); transition: clip-path .9s cubic-bezier(.25, .6, .3, 1) var(--espera, 0ms); }
-.aparece.visto :is(img, video) { clip-path: inset(0); }
+/* No recortar la foto antes de que cargue: el navegador no pediría las imágenes diferidas */
+.aparece .marco:not(.lista) > *, .aparece.marco:not(.lista) > * { opacity: 0; }
+.aparece.visto .marco.lista > *, .aparece.visto.marco.lista > * { animation: descubrir .9s cubic-bezier(.25, .6, .3, 1) var(--espera, 0ms) backwards; }
+@keyframes descubrir { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 dl > .aparece { position: relative; }
 dl > .aparece dt { border-color: transparent; }
 dl > .aparece::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .9s ease calc(var(--espera, 0ms) + 200ms); }
@@ -182,7 +195,9 @@ dl > .aparece.visto::before { transform: none; }
     .nav nav { gap: 18px; }
     #piezas { grid-template-columns: 1fr; gap: 0; }
     #piezas > li { flex-direction: row; gap: 16px; padding: 20px 0; border-top: 1px solid var(--linea); }
-    #piezas img { flex: none; width: 104px; aspect-ratio: 4 / 5; align-self: flex-start; }
+    #piezas .marco { flex: none; width: 104px; align-self: flex-start; }
+    #piezas img, .hueco .marco { aspect-ratio: 4 / 5; }
+    .hueco > div { min-height: 190px; }
     legend { padding-top: 0; }
     .pedido { padding: 12px 20px; }
     .pedido strong { font-size: 18px; }
@@ -190,7 +205,7 @@ dl > .aparece.visto::before { transform: none; }
     .pedido span { font-size: 14px; }
     .pedido .boton { padding: 0 20px; font-size: 16px; }
     .portada { grid-template-columns: 1fr; min-height: 0; }
-    .portada video { grid-row: 1; height: 46svh; }
+    .portada .marco { grid-row: 1; height: 46svh; min-height: 0; }
     .portada > div { padding: 32px var(--margen) 16px; }
     .portada p { margin-top: 16px; font-size: 18px; }
     .portada .acciones { margin-top: 24px; }
