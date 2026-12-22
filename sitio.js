@@ -29,3 +29,10 @@ if (botones.length) {
     addEventListener('hashchange', desdeEnlace);
     desdeEnlace();
 }
+
+// Celular: el botón flotante aparece recién cuando el de la portada queda fuera de la vista.
+const flotante = document.querySelector('.wa');
+const principal = document.querySelector('.portada .boton');
+if (flotante && principal) {
+    new IntersectionObserver(([e]) => { flotante.hidden = e.isIntersecting; }).observe(principal);
+}
