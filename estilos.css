@@ -55,7 +55,7 @@ h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 .portada p { max-width: 34em; margin-top: 24px; color: var(--gris); font-size: 19px; }
 .portada .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 34px; color: var(--tinta); font-size: 17px; }
 .portada .marco { margin: 20px 20px 20px 0; }
-.portada video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
 
 .seccion { padding: clamp(64px, 9vw, 130px) var(--margen); }
 
