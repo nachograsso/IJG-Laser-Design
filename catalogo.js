@@ -1,4 +1,5 @@
-// Los precios se editan en precios.json
+// Los precios se editan en precios.json. "fiestas" vale hasta la fecha indicada, inclusive;
+// al día siguiente la página pasa sola a "precio".
 const lista = document.getElementById('piezas');
 const pesos = n => '$' + n.toLocaleString('es-AR');
 const crear = (tag, props = {}, ...hijos) => {
@@ -7,7 +8,18 @@ const crear = (tag, props = {}, ...hijos) => {
     return el;
 };
 
+// Fecha de hoy en Argentina, como AAAA-MM-DD
+const hoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+const enFiestas = pieza => Boolean(datos.fiestas && pieza.fiestas && hoy() <= datos.fiestas.hasta);
+const vigente = pieza => enFiestas(pieza) ? pieza.fiestas : pieza.precio;
+function diaSiguiente(fecha) {
+    const d = new Date(fecha + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+}
+
 function tarjeta(pieza) {
+    const promo = enFiestas(pieza);
     const cantidad = crear('input', { type: 'number', min: 0, max: 9999, value: 0, inputMode: 'numeric' });
     cantidad.setAttribute('aria-label', 'Cantidad de ' + pieza.nombre);
     const paso = (texto, n, ayuda) => {
@@ -20,7 +32,11 @@ function tarjeta(pieza) {
     const detalle = (pieza.grabado ? `Grabado ${pieza.grabado}, por unidad` : 'Por unidad');
     return crear('li', {}, foto, crear('div', {},
         crear('h2', { textContent: pieza.nombre }),
-        crear('p', { className: 'precio' }, crear('strong', { textContent: pesos(pieza.precio) }), crear('span', { textContent: detalle })),
+        crear('p', { className: 'precio' },
+            ...(promo ? [crear('em', { textContent: datos.fiestas.etiqueta })] : []),
+            crear('strong', { textContent: pesos(vigente(pieza)) }),
+            crear('span', { textContent: detalle }),
+            ...(promo ? [crear('span', { className: 'despues', textContent: `Desde el ${diaSiguiente(datos.fiestas.hasta)}: ${pesos(pieza.precio)}` })] : [])),
         crear('div', { className: 'cantidad' }, paso('−', -1, 'Quitar'), cantidad, paso('+', 1, 'Agregar'))));
 }
 
@@ -30,7 +46,7 @@ function sumar() {
         return { ...datos.piezas[i], cantidad };
     }).filter(p => p.cantidad);
     const unidades = pedido.reduce((t, p) => t + p.cantidad, 0);
-    const total = pedido.reduce((t, p) => t + p.cantidad * p.precio, 0);
+    const total = pedido.reduce((t, p) => t + p.cantidad * vigente(p), 0);
     const empresarial = pedido.some(p => p.cantidad > 10);
     document.getElementById('pedido').hidden = !unidades;
     document.body.classList.toggle('con-pedido', unidades > 0);
