@@ -24,7 +24,7 @@
         <nav aria-label="Principal">
             <a href="index.html#productos">Productos</a>
             <a href="galeria.html" aria-current="page">Galería</a>
-            <a href="catalogo.html">Precios</a>
+            <a href="catalogo.html">Catálogo</a>
             <a href="index.html#empresas">Empresas</a>
             <a class="boton chico" href="index.html#contacto">Presupuesto</a>
         </nav>
@@ -34,23 +34,28 @@
         <h1>Trabajos</h1>
         <p>Todo lo que ves acá salió de nuestro taller.</p>
         <div class="filtros" role="group" aria-label="Filtrar trabajos">
-            <button type="button" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" data-filtro="mates" aria-pressed="false">Mates</button><button type="button" data-filtro="termos" aria-pressed="false">Termos y botellas</button><button type="button" data-filtro="vasos" aria-pressed="false">Vasos</button><button type="button" data-filtro="cuchillos" aria-pressed="false">Cuchillos y cubiertos</button><button type="button" data-filtro="madera" aria-pressed="false">Madera</button>
+            <button type="button" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" data-filtro="mates" aria-pressed="false">Mates</button><button type="button" data-filtro="termos" aria-pressed="false">Termos y botellas</button><button type="button" data-filtro="vasos" aria-pressed="false">Vasos</button><button type="button" data-filtro="cuchillos" aria-pressed="false">Cuchillos y cubiertos</button><button type="button" data-filtro="madera" aria-pressed="false">Madera</button><button type="button" data-filtro="industria" aria-pressed="false">Industria</button>
         </div>
         <ul id="trabajos">
+            <li data-cat="mates"><figure><span class="marco"><video src="video/mate-en-mano.mp4" poster="img/video-mate-en-mano.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Mate de cuero con dedicatoria, video"></video></span><figcaption>Mate de cuero con dedicatoria, video</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><img src="img/mate-virola-ilustrada.webp" width="960" height="1200" alt="Virola ilustrada completa" loading="lazy"></span><figcaption>Virola ilustrada completa</figcaption></figure></li>
             <li data-cat="termos"><figure><span class="marco"><img src="img/termo-acero-dedicatoria.webp" width="960" height="1200" alt="Termo de acero con dedicatoria" loading="lazy"></span><figcaption>Termo de acero con dedicatoria</figcaption></figure></li>
+            <li data-cat="termos"><figure><span class="marco"><video src="video/termo-simbolos.mp4" poster="img/video-termo-simbolos.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Símbolos sobre un termo, video"></video></span><figcaption>Símbolos sobre un termo, video</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><img src="img/mate-campeones-del-mundo.webp" width="960" height="1200" alt="Virola de campeones del mundo" loading="lazy"></span><figcaption>Virola de campeones del mundo</figcaption></figure></li>
             <li data-cat="vasos"><figure><span class="marco"><img src="img/vaso-negro-logo.webp" width="960" height="1200" alt="Vaso negro con logo" loading="lazy"></span><figcaption>Vaso negro con logo</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><video src="video/virola-argentina.mp4" poster="img/video-virola-argentina.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Virola Argentina, video acelerado"></video></span><figcaption>Virola Argentina, video acelerado</figcaption></figure></li>
+            <li data-cat="industria"><figure><span class="marco"><video src="video/pieza-industrial.mp4" poster="img/video-pieza-industrial.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Marcado de una pieza industrial, video"></video></span><figcaption>Marcado de una pieza industrial, video</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><img src="img/mate-cuero-logo.webp" width="960" height="1200" alt="Mate de cuero con logo" loading="lazy"></span><figcaption>Mate de cuero con logo</figcaption></figure></li>
             <li data-cat="cuchillos"><figure><span class="marco"><img src="img/cubiertos-asado.webp" width="960" height="1200" alt="Cubiertos de asado con marca" loading="lazy"></span><figcaption>Cubiertos de asado con marca</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><img src="img/mate-virola-remate.webp" width="960" height="1200" alt="Virola para un remate" loading="lazy"></span><figcaption>Virola para un remate</figcaption></figure></li>
             <li data-cat="madera"><figure><span class="marco"><img src="img/etiquetas-madera.webp" width="960" height="1200" alt="Etiquetas de madera para productos" loading="lazy"></span><figcaption>Etiquetas de madera para productos</figcaption></figure></li>
+            <li data-cat="mates"><figure><span class="marco"><video src="video/virola-dedicatoria.mp4" poster="img/video-virola-dedicatoria.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Dedicatoria para el día de la madre, video acelerado"></video></span><figcaption>Dedicatoria para el día de la madre, video acelerado</figcaption></figure></li>
             <li data-cat="vasos"><figure><span class="marco"><img src="img/vaso-termico-club.webp" width="960" height="1200" alt="Vaso térmico con escudo" loading="lazy"></span><figcaption>Vaso térmico con escudo</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><img src="img/mate-virola-laureles.webp" width="960" height="1200" alt="Virola con laureles y código de canción" loading="lazy"></span><figcaption>Virola con laureles y código de canción</figcaption></figure></li>
             <li data-cat="termos"><figure><span class="marco"><img src="img/termo-negro-logo.webp" width="960" height="1200" alt="Termo negro con logo" loading="lazy"></span><figcaption>Termo negro con logo</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><video src="video/rayo-laser.mp4" poster="img/video-rayo-laser.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Grabado en el taller, video"></video></span><figcaption>Grabado en el taller, video</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><img src="img/mate-acero-blanco.webp" width="960" height="1200" alt="Mate de acero blanco con logo" loading="lazy"></span><figcaption>Mate de acero blanco con logo</figcaption></figure></li>
+            <li data-cat="termos"><figure><span class="marco"><video src="video/termo-ilustrado.mp4" poster="img/video-termo-ilustrado.webp" width="720" height="1280" muted loop playsinline preload="none" aria-label="Termo con ilustración, video"></video></span><figcaption>Termo con ilustración, video</figcaption></figure></li>
             <li data-cat="cuchillos"><figure><span class="marco"><img src="img/cuchillo-iniciales.webp" width="960" height="1200" alt="Iniciales en el cabo de un cuchillo" loading="lazy"></span><figcaption>Iniciales en el cabo de un cuchillo</figcaption></figure></li>
             <li data-cat="vasos"><figure><span class="marco"><img src="img/vaso-termico-evento.webp" width="960" height="1200" alt="Vaso térmico para un evento" loading="lazy"></span><figcaption>Vaso térmico para un evento</figcaption></figure></li>
             <li data-cat="mates"><figure><span class="marco"><img src="img/mate-virola-cooperativa.webp" width="960" height="1200" alt="Virola para una cooperativa" loading="lazy"></span><figcaption>Virola para una cooperativa</figcaption></figure></li>
@@ -70,7 +75,7 @@
     <footer class="pie">
         <img src="img/logo-claro.svg" width="569" height="303" alt="IJG Laser Design" loading="lazy">
         <p>Grabado y corte láser<br>Rafaela, Santa Fe</p>
-        <p><a href="https://wa.me/5493492302853?text=Hola%20Ignacio%2C%20vengo%20de%20la%20web%20y%20quer%C3%ADa%20consultar%20por..." target="_blank" rel="noopener">WhatsApp 3492&nbsp;30&#8209;2853</a><br><a href="galeria.html">Galería de trabajos</a><br><a href="catalogo.html">Catálogo de precios</a></p>
+        <p><a href="https://wa.me/5493492302853?text=Hola%20Ignacio%2C%20vengo%20de%20la%20web%20y%20quer%C3%ADa%20consultar%20por..." target="_blank" rel="noopener">WhatsApp 3492&nbsp;30&#8209;2853</a><br><a href="galeria.html">Galería de trabajos</a><br><a href="catalogo.html">Catálogo para empresas</a></p>
         <small>&copy; 2026 IJG Laser Design</small>
     </footer>
     <a class="wa" href="https://wa.me/5493492302853?text=Hola%20Ignacio%2C%20vengo%20de%20la%20web%20y%20quer%C3%ADa%20consultar%20por..." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>

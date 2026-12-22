@@ -1,0 +1,40 @@
+{
+  "piezas": [
+    {
+      "nombre": "Virola",
+      "foto": "mate-virola-laureles.webp"
+    },
+    {
+      "nombre": "Mate de cuero",
+      "foto": "mate-cuero-logo.webp"
+    },
+    {
+      "nombre": "Mate de acero, por cara",
+      "foto": "mate-acero-blanco.webp"
+    },
+    {
+      "nombre": "Termo de acero inoxidable",
+      "foto": "termo-acero-dedicatoria.webp"
+    },
+    {
+      "nombre": "Vaso térmico",
+      "foto": "vaso-termico-club.webp"
+    },
+    {
+      "nombre": "Cuchillo",
+      "foto": "cuchillo-iniciales.webp"
+    },
+    {
+      "nombre": "Tabla de madera",
+      "foto": "tabla-madera-grabada.webp"
+    },
+    {
+      "nombre": "Bombilla",
+      "foto": "pieza-bombilla.svg"
+    },
+    {
+      "nombre": "Canasta de cuero",
+      "foto": "pieza-canasta.svg"
+    }
+  ]
+}
