@@ -12,9 +12,9 @@ const crear = (tag, props = {}, ...hijos) => {
 const hoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
 const enFiestas = pieza => Boolean(datos.fiestas && pieza.fiestas && hoy() <= datos.fiestas.hasta);
 const vigente = pieza => enFiestas(pieza) ? pieza.fiestas : pieza.precio;
-function diaSiguiente(fecha) {
+function fechaLarga(fecha, masDias = 0) {
     const d = new Date(fecha + 'T12:00:00Z');
-    d.setUTCDate(d.getUTCDate() + 1);
+    d.setUTCDate(d.getUTCDate() + masDias);
     return d.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 }
 
@@ -36,7 +36,9 @@ function tarjeta(pieza) {
             ...(promo ? [crear('em', { textContent: datos.fiestas.etiqueta })] : []),
             crear('strong', { textContent: pesos(vigente(pieza)) }),
             crear('span', { textContent: detalle }),
-            ...(promo ? [crear('span', { className: 'despues', textContent: `Desde el ${diaSiguiente(datos.fiestas.hasta)}: ${pesos(pieza.precio)}` })] : [])),
+            ...(promo ? [crear('span', { className: 'despues' },
+                crear('b', { textContent: `Ahorrás ${pesos(pieza.precio - pieza.fiestas)} antes de la suba` }),
+                crear('span', { textContent: `Desde el ${fechaLarga(datos.fiestas.hasta, 1)}: ${pesos(pieza.precio)}` }))] : [])),
         crear('div', { className: 'cantidad' }, paso('−', -1, 'Quitar'), cantidad, paso('+', 1, 'Agregar'))));
 }
 
@@ -61,6 +63,12 @@ function sumar() {
 let datos;
 fetch('precios.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
     datos = d;
+    if (d.piezas.some(enFiestas)) {
+        const dias = Math.round((Date.parse(d.fiestas.hasta) - Date.parse(hoy())) / 864e5);
+        const aviso = document.getElementById('promo');
+        aviso.textContent = `Precios de fiestas hasta el ${fechaLarga(d.fiestas.hasta)}. ` + (dias === 0 ? 'Último día.' : dias === 1 ? 'Queda 1 día.' : `Quedan ${dias} días.`);
+        aviso.hidden = false;
+    }
     document.getElementById('actualizado').textContent = 'Última actualización: ' + d.actualizado + '.';
     document.getElementById('envio').textContent = `A sucursal o a domicilio: ${pesos(d.envio)}.`;
     lista.replaceChildren(...d.piezas.map(p => tarjeta(p)));

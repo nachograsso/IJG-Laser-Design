@@ -120,13 +120,16 @@ form .boton { justify-self: start; }
 #piezas > li { display: flex; flex-direction: column; }
 #piezas > li > div:last-child { display: flex; flex: 1; flex-direction: column; }
 #piezas img, .hueco .marco { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.hueco > div { min-height: 236px; background: linear-gradient(var(--bruma) 0 0) 0 20px / 55% 18px no-repeat, linear-gradient(var(--bruma) 0 0) 0 62px / 100% 12px no-repeat, linear-gradient(var(--bruma) 0 0) 0 106px / 100% 12px no-repeat; }
+.hueco > div { min-height: 280px; background: linear-gradient(var(--bruma) 0 0) 0 20px / 55% 18px no-repeat, linear-gradient(var(--bruma) 0 0) 0 62px / 100% 12px no-repeat, linear-gradient(var(--bruma) 0 0) 0 106px / 100% 12px no-repeat; }
 #piezas h2 { padding-top: 16px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
 .precio { margin-top: 6px; }
 .precio strong { display: block; font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .precio span { display: block; color: var(--gris); font-size: 16px; }
 .precio em { display: inline-block; margin: 4px 0 6px; padding: 4px 12px; border-radius: 999px; background: var(--celeste); color: #0b1b2c; font-size: 15px; font-style: normal; font-weight: 600; }
-.precio .despues { margin-top: 2px; color: var(--tinta); font-weight: 500; }
+.precio .despues { margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: var(--celeste-claro); }
+.precio .despues b { display: block; color: var(--tinta); font-weight: 600; }
+.precio .despues span { font-size: 15px; }
+.catalogo #promo { width: fit-content; padding: 12px 20px; border-radius: 16px; background: var(--celeste); color: #0b1b2c; font-size: 17px; font-weight: 600; }
 .cantidad { display: grid; grid-template-columns: 48px 72px 48px; margin-top: auto; padding-top: 14px; }
 .cantidad button { min-height: 48px; border: 1px solid var(--tinta); background: none; color: inherit; font: 500 22px/1 var(--letra); cursor: pointer; }
 .cantidad button:first-child { border-radius: 999px 0 0 999px; }
